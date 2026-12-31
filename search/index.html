@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>搜索 · 山间手记</title>
+<meta name="description" content="在 8 篇文章中搜索标题、摘要和标签。">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../index.html">山间手记</a>
+    <nav class="nav-links" aria-label="主导航"><a href="../index.html">首页</a><a href="../posts/index.html">文章</a><a href="../archive/index.html">归档</a><a href="../about/index.html">关于</a></nav>
+    <form class="nav-search" action="../search/index.html" method="get" role="search">
+      <input type="search" name="q" placeholder="搜索文章" aria-label="搜索文章">
+      <button type="submit" aria-label="搜索"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg></button>
+    </form>
+    <a class="nav-search-link" href="../search/index.html" aria-label="搜索"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg></a>
+  </div>
+</header>
+<main id="main" class="wrap">
+<section class="masthead">
+  <div class="masthead-text">
+    <h1>搜索</h1>
+    <p>支持按标题、摘要和标签查找文章，多个关键词用空格分隔。</p>
+  </div>
+  
+</section>
+<div class="layout">
+  <div class="content">
+    <form class="search-form" id="search-form" action="../search/index.html" method="get" role="search">
+      <input type="search" id="search-input" name="q" placeholder="搜索标题、摘要或标签" aria-label="搜索关键词" autocomplete="off">
+      <button type="submit">搜索</button>
+    </form>
+    <p class="search-status" id="search-status" role="status" aria-live="polite"></p>
+    <ul class="search-results" id="search-results"></ul>
+    <div class="search-empty" id="search-empty" hidden>
+      <p>没有找到与「<span id="search-empty-query"></span>」相关的文章。</p>
+      <p>可以换用更短的关键词，或者直接翻一翻 <a href="../archive/index.html">归档</a>。</p>
+    </div>
+    <noscript><p class="search-status">搜索需要启用 JavaScript。也可以按时间顺序浏览 <a href="../archive/index.html">归档</a>。</p></noscript>
+  </div>
+  <aside class="side">
+<section class="card author">
+  <img class="author-avatar" src="../assets/avatar.svg" alt="" width="88" height="88">
+  <h2 class="author-name">阿砚</h2>
+  <p class="author-bio">写代码，也写字。<br>关注工具链与前端工程。</p>
+  <dl class="author-stats">
+    <div><dt>文章</dt><dd>8</dd></div>
+    <div><dt>标签</dt><dd>14</dd></div>
+    <div><dt>分类</dt><dd>2</dd></div>
+  </dl>
+  <ul class="author-links"><li><a href="https://github.com/your-name" target="_blank" rel="noopener">GitHub</a></li><li><a href="mailto:hello@example.com">邮件</a></li><li><a href="https://www.zhihu.com/people/your-name" target="_blank" rel="noopener">知乎</a></li></ul>
+</section>
+<section class="card notice">
+  <h2>公告</h2>
+  <p>这里不追热点，只写想清楚之后的东西。</p>
+  <p>更新不固定，工具与排版相关的笔记会更多一些。</p>
+</section>
+</aside>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <p>© 2026 山间手记</p>
+    <p>以纸为底，以字为墨</p>
+  </div>
+</footer>
+<script src="../assets/search-data.js"></script>
+<script src="../assets/search.js"></script>
+</body>
+</html>

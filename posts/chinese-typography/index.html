@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中文正文为什么用无衬线 · 山间手记</title>
+<meta name="description" content="宋体适合标题，黑体适合正文，这背后的原因和屏幕渲染、字重、阅读节奏有关。">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../../index.html">山间手记</a>
+    <nav class="nav-links" aria-label="主导航"><a href="../../index.html">首页</a><a href="../../posts/index.html" aria-current="page">文章</a><a href="../../archive/index.html">归档</a><a href="../../about/index.html">关于</a></nav>
+    <form class="nav-search" action="../../search/index.html" method="get" role="search">
+      <input type="search" name="q" placeholder="搜索文章" aria-label="搜索文章">
+      <button type="submit" aria-label="搜索"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg></button>
+    </form>
+    <a class="nav-search-link" href="../../search/index.html" aria-label="搜索"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg></a>
+  </div>
+</header>
+<main id="main" class="wrap">
+<div class="layout">
+  <div class="content">
+    <article class="article">
+      <header class="article-head">
+        <a class="article-cat" href="../../categories/notes/index.html">学习笔记</a>
+        <h1>中文正文为什么用无衬线</h1>
+        <div class="article-meta">
+          <time datetime="2026-01-17">2026-01-17</time>
+          <span>约 1 分钟读完</span>
+        </div>
+      </header>
+      <figure class="article-cover"><svg class="cover" viewBox="0 0 640 360" aria-hidden="true" focusable="false">
+<rect width="640" height="360" fill="#E3E2CC"/>
+<text class="cv-no" x="40" y="52">No.02</text>
+<text class="cv-cat" x="600" y="52" text-anchor="end">学习笔记</text>
+<path class="cv-rule" d="M40 70H600"/>
+<text class="cv-ghost" x="600" y="184" text-anchor="end">02</text>
+<text class="cv-title" x="40" y="150" font-size="54"><tspan x="40">中文正文为什么</tspan><tspan x="40" dy="71">用无衬线</tspan></text>
+<g class="cv-motif"><circle cx="526" cy="248" r="12"/><circle cx="526" cy="248" r="24"/><circle cx="526" cy="248" r="36"/><circle class="cv-accent" cx="526" cy="248" r="4.5"/></g>
+<path class="cv-rule" d="M40 300H600"/>
+<text class="cv-date" x="40" y="334">2026.01.17</text>
+<text class="cv-tags" x="600" y="334" text-anchor="end">排版 · 字体</text>
+</svg></figure>
+      <div class="prose">
+<h2>宋体和黑体</h2>
+<p>中文排版里常见的说法是「标题用宋体，正文用黑体」。原因和屏幕渲染有关。</p>
+<p>宋体的横画很细，在小字号下容易断掉或发虚；黑体笔画粗细均匀，在 14 到 16 像素的正文里更稳定。但宋体的顿挫和节奏感在大字号下很好看，所以标题、刊头这类位置依然用它。</p>
+<h2>正文的几条经验</h2>
+<ul><li>字号不低于 15px，行高 1.7 到 1.9。中文字形方正，行高太小会挤成一团。</li><li>一行不要超过 40 个汉字。超过之后视线换行容易串行。</li><li>段落之间用间距区分，不要首行缩进和段间距同时用。</li><li>中英文之间留一个空格，数字和单位之间也是。这些细节会明显影响观感。</li></ul>
+<h2>颜色与对比</h2>
+<p>正文用近黑而不是纯黑，背景用暖白而不是纯白。纯黑配纯白对比太强，长时间阅读容易疲劳。</p>
+<h2>字体回退</h2>
+<p>网页上很难保证读者装了某一款字体，所以要写一串回退：</p>
+<div class="code"><span class="code-lang">css</span><pre><code>font-family: &quot;Songti SC&quot;, &quot;Noto Serif SC&quot;, &quot;Source Han Serif SC&quot;, &quot;SimSun&quot;, serif;</code></pre></div>
+<p>字体栈的顺序应当从「最想要」到「最保险」，最后一个一定是通用族。</p>
+      </div>
+      <footer class="article-foot">
+        <div class="tags"><a href="../../search/index.html?q=%E6%8E%92%E7%89%88">排版</a><a href="../../search/index.html?q=%E5%AD%97%E4%BD%93">字体</a></div>
+        <nav class="pager" aria-label="上下篇文章">
+          <a class="card pager-item" href="../../posts/svg-cover-system/index.html"><span>上一篇</span><strong>给静态站点做一套封面系统</strong></a>
+          <a class="card pager-item" href="../../posts/terminal-tools/index.html"><span>下一篇</span><strong>终端里的几个日常工具</strong></a>
+        </nav>
+      </footer>
+    </article>
+  </div>
+  <aside class="side">
+    <section class="card info">
+      <h2>本文信息</h2>
+      <dl>
+        <div><dt>分类</dt><dd><a href="../../categories/notes/index.html">学习笔记</a></dd></div>
+        <div><dt>发布</dt><dd>2026-01-17</dd></div>
+        <div><dt>字数</dt><dd>约 313 字</dd></div>
+        <div><dt>阅读</dt><dd>约 1 分钟</dd></div>
+      </dl>
+      <div class="tags"><a href="../../search/index.html?q=%E6%8E%92%E7%89%88">排版</a><a href="../../search/index.html?q=%E5%AD%97%E4%BD%93">字体</a></div>
+    </section>
+    <section class="card author">
+  <img class="author-avatar" src="../../assets/avatar.svg" alt="" width="88" height="88">
+  <h2 class="author-name">阿砚</h2>
+  <p class="author-bio">写代码，也写字。<br>关注工具链与前端工程。</p>
+  <dl class="author-stats">
+    <div><dt>文章</dt><dd>8</dd></div>
+    <div><dt>标签</dt><dd>14</dd></div>
+    <div><dt>分类</dt><dd>2</dd></div>
+  </dl>
+  <ul class="author-links"><li><a href="https://github.com/your-name" target="_blank" rel="noopener">GitHub</a></li><li><a href="mailto:hello@example.com">邮件</a></li><li><a href="https://www.zhihu.com/people/your-name" target="_blank" rel="noopener">知乎</a></li></ul>
+</section>
+  </aside>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <p>© 2026 山间手记</p>
+    <p>以纸为底，以字为墨</p>
+  </div>
+</footer>
+
+</body>
+</html>

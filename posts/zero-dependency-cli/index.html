@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>写一个零依赖的命令行小工具 · 山间手记</title>
+<meta name="description" content="不用任何第三方包，只靠 Node 自带模块，就能写出能解析参数、读取文件并输出结果的小工具。">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../../index.html">山间手记</a>
+    <nav class="nav-links" aria-label="主导航"><a href="../../index.html">首页</a><a href="../../posts/index.html" aria-current="page">文章</a><a href="../../archive/index.html">归档</a><a href="../../about/index.html">关于</a></nav>
+    <form class="nav-search" action="../../search/index.html" method="get" role="search">
+      <input type="search" name="q" placeholder="搜索文章" aria-label="搜索文章">
+      <button type="submit" aria-label="搜索"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg></button>
+    </form>
+    <a class="nav-search-link" href="../../search/index.html" aria-label="搜索"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg></a>
+  </div>
+</header>
+<main id="main" class="wrap">
+<div class="layout">
+  <div class="content">
+    <article class="article">
+      <header class="article-head">
+        <a class="article-cat" href="../../categories/tutorial/index.html">开发教程</a>
+        <h1>写一个零依赖的命令行小工具</h1>
+        <div class="article-meta">
+          <time datetime="2026-09-18">2026-09-18</time>
+          <span>约 1 分钟读完</span>
+        </div>
+      </header>
+      <figure class="article-cover"><svg class="cover" viewBox="0 0 640 360" aria-hidden="true" focusable="false">
+<rect width="640" height="360" fill="#EADCCF"/>
+<text class="cv-no" x="40" y="52">No.04</text>
+<text class="cv-cat" x="600" y="52" text-anchor="end">开发教程</text>
+<path class="cv-rule" d="M40 70H600"/>
+<text class="cv-ghost" x="600" y="184" text-anchor="end">04</text>
+<text class="cv-title" x="40" y="150" font-size="54"><tspan x="40">写一个零依赖的</tspan><tspan x="40" dy="71">命令行小工具</tspan></text>
+<g class="cv-motif"><rect x="455" y="264" width="10" height="24"/><rect x="477" y="244" width="10" height="44"/><rect x="499" y="256" width="10" height="32"/><rect x="521" y="226" width="10" height="62" class="cv-accent"/><rect x="543" y="248" width="10" height="40"/><rect x="565" y="236" width="10" height="52"/><rect x="587" y="258" width="10" height="30"/></g>
+<path class="cv-rule" d="M40 300H600"/>
+<text class="cv-date" x="40" y="334">2026.09.18</text>
+<text class="cv-tags" x="600" y="334" text-anchor="end">Node.js · 工具</text>
+</svg></figure>
+      <div class="prose">
+<h2>从一个小需求开始</h2>
+<p>我想统计一个目录里各类文件的行数。需求很小，装一个第三方包反而比写起来更费事。Node 自带的模块已经够用。</p>
+<h2>解析参数</h2>
+<p><code>process.argv</code> 的前两项是 node 和脚本路径，真正的参数从第三项开始。简单的场景自己切分就够了：</p>
+<div class="code"><span class="code-lang">js</span><pre><code>const [dir = &#39;.&#39;, ...rest] = process.argv.slice(2);</code></pre></div>
+<p>需要更多选项时，可以用 <code>node:util</code> 里的 <code>parseArgs</code>，不必自己处理 <code>--key=value</code> 这类写法：</p>
+<div class="code"><span class="code-lang">js</span><pre><code>import { parseArgs } from &#39;node:util&#39;;
+
+const { values } = parseArgs({
+  options: { ext: { type: &#39;string&#39;, default: &#39;.js&#39; }, help: { type: &#39;boolean&#39; } },
+});</code></pre></div>
+<h2>读取目录</h2>
+<p><code>node:fs/promises</code> 的 <code>readdir</code> 配合 <code>withFileTypes</code> 可以一次拿到文件名和类型，不必再对每个文件调用 <code>stat</code>：</p>
+<div class="code"><span class="code-lang">js</span><pre><code>import { readdir } from &#39;node:fs/promises&#39;;
+
+const entries = await readdir(dir, { withFileTypes: true });
+const files = entries.filter((e) =&gt; e.isFile() &amp;&amp; e.name.endsWith(values.ext));</code></pre></div>
+<h2>输出与退出码</h2>
+<p>结果用 <code>console.log</code> 打印，异常用 <code>console.error</code> 写到标准错误。退出码也要讲究：成功返回 0，出错返回非 0，这样脚本才能被别的命令串起来用。</p>
+<div class="code"><span class="code-lang">js</span><pre><code>if (!files.length) {
+  console.error(`没有找到 ${values.ext} 文件`);
+  process.exit(1);
+}</code></pre></div>
+<p>最后在 <code>package.json</code> 里加一个 <code>bin</code> 字段，这个小工具就能像正式命令一样被调用了。</p>
+      </div>
+      <footer class="article-foot">
+        <div class="tags"><a href="../../search/index.html?q=Node.js">Node.js</a><a href="../../search/index.html?q=%E5%B7%A5%E5%85%B7">工具</a></div>
+        <nav class="pager" aria-label="上下篇文章">
+          <a class="card pager-item" href="../../posts/terminal-tools/index.html"><span>上一篇</span><strong>终端里的几个日常工具</strong></a>
+          <a class="card pager-item" href="../../posts/regex-quantifiers/index.html"><span>下一篇</span><strong>三种正则量词：贪婪、懒惰与独占</strong></a>
+        </nav>
+      </footer>
+    </article>
+  </div>
+  <aside class="side">
+    <section class="card info">
+      <h2>本文信息</h2>
+      <dl>
+        <div><dt>分类</dt><dd><a href="../../categories/tutorial/index.html">开发教程</a></dd></div>
+        <div><dt>发布</dt><dd>2026-09-18</dd></div>
+        <div><dt>字数</dt><dd>约 243 字</dd></div>
+        <div><dt>阅读</dt><dd>约 1 分钟</dd></div>
+      </dl>
+      <div class="tags"><a href="../../search/index.html?q=Node.js">Node.js</a><a href="../../search/index.html?q=%E5%B7%A5%E5%85%B7">工具</a></div>
+    </section>
+    <section class="card author">
+  <img class="author-avatar" src="../../assets/avatar.svg" alt="" width="88" height="88">
+  <h2 class="author-name">阿砚</h2>
+  <p class="author-bio">写代码，也写字。<br>关注工具链与前端工程。</p>
+  <dl class="author-stats">
+    <div><dt>文章</dt><dd>8</dd></div>
+    <div><dt>标签</dt><dd>14</dd></div>
+    <div><dt>分类</dt><dd>2</dd></div>
+  </dl>
+  <ul class="author-links"><li><a href="https://github.com/your-name" target="_blank" rel="noopener">GitHub</a></li><li><a href="mailto:hello@example.com">邮件</a></li><li><a href="https://www.zhihu.com/people/your-name" target="_blank" rel="noopener">知乎</a></li></ul>
+</section>
+  </aside>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <p>© 2026 山间手记</p>
+    <p>以纸为底，以字为墨</p>
+  </div>
+</footer>
+
+</body>
+</html>

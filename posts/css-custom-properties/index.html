@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>给 CSS 定一套变量：从颜色到间距 · 山间手记</title>
+<meta name="description" content="把颜色、字体和间距收进一组自定义属性，样式表会好维护很多。附几个命名原则和容易踩的坑。">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../../index.html">山间手记</a>
+    <nav class="nav-links" aria-label="主导航"><a href="../../index.html">首页</a><a href="../../posts/index.html" aria-current="page">文章</a><a href="../../archive/index.html">归档</a><a href="../../about/index.html">关于</a></nav>
+    <form class="nav-search" action="../../search/index.html" method="get" role="search">
+      <input type="search" name="q" placeholder="搜索文章" aria-label="搜索文章">
+      <button type="submit" aria-label="搜索"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg></button>
+    </form>
+    <a class="nav-search-link" href="../../search/index.html" aria-label="搜索"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg></a>
+  </div>
+</header>
+<main id="main" class="wrap">
+<div class="layout">
+  <div class="content">
+    <article class="article">
+      <header class="article-head">
+        <a class="article-cat" href="../../categories/tutorial/index.html">开发教程</a>
+        <h1>给 CSS 定一套变量：从颜色到间距</h1>
+        <div class="article-meta">
+          <time datetime="2026-11-12">2026-11-12</time>
+          <span>约 1 分钟读完</span>
+        </div>
+      </header>
+      <figure class="article-cover"><svg class="cover" viewBox="0 0 640 360" aria-hidden="true" focusable="false">
+<rect width="640" height="360" fill="#DCE3D5"/>
+<text class="cv-no" x="40" y="52">No.07</text>
+<text class="cv-cat" x="600" y="52" text-anchor="end">开发教程</text>
+<path class="cv-rule" d="M40 70H600"/>
+<text class="cv-ghost" x="600" y="184" text-anchor="end">07</text>
+<text class="cv-title" x="40" y="150" font-size="42"><tspan x="40">给 CSS 定一套变量：</tspan><tspan x="40" dy="55">从颜色到间距</tspan></text>
+<g class="cv-motif"><circle class="cv-fill" cx="456" cy="214" r="2.4"/><circle class="cv-fill" cx="456" cy="236" r="2.4"/><circle class="cv-fill" cx="456" cy="258" r="2.4"/><circle class="cv-fill" cx="456" cy="280" r="2.4"/><circle class="cv-fill" cx="478" cy="214" r="2.4"/><circle class="cv-fill" cx="478" cy="236" r="2.4"/><circle class="cv-fill" cx="478" cy="258" r="2.4"/><circle class="cv-fill" cx="478" cy="280" r="2.4"/><circle class="cv-fill" cx="500" cy="214" r="2.4"/><circle class="cv-fill" cx="500" cy="236" r="2.4"/><circle class="cv-fill" cx="500" cy="258" r="2.4"/><circle class="cv-fill" cx="500" cy="280" r="2.4"/><circle class="cv-fill" cx="522" cy="214" r="2.4"/><circle class="cv-fill" cx="522" cy="236" r="2.4"/><circle class="cv-fill" cx="522" cy="258" r="2.4"/><circle class="cv-fill" cx="522" cy="280" r="2.4"/><circle class="cv-fill" cx="544" cy="214" r="2.4"/><circle class="cv-fill" cx="544" cy="236" r="2.4"/><circle class="cv-fill" cx="544" cy="258" r="2.4"/><circle class="cv-fill" cx="544" cy="280" r="2.4"/><circle class="cv-fill" cx="566" cy="214" r="2.4"/><circle class="cv-fill" cx="566" cy="236" r="2.4"/><circle class="cv-fill" cx="566" cy="258" r="2.4"/><circle class="cv-fill" cx="566" cy="280" r="2.4"/><circle class="cv-fill" cx="588" cy="214" r="2.4"/><circle class="cv-fill" cx="588" cy="236" r="2.4"/><circle class="cv-fill" cx="588" cy="258" r="2.4"/><circle class="cv-fill" cx="588" cy="280" r="2.4"/><circle class="cv-accent" cx="566" cy="236" r="5"/></g>
+<path class="cv-rule" d="M40 300H600"/>
+<text class="cv-date" x="40" y="334">2026.11.12</text>
+<text class="cv-tags" x="600" y="334" text-anchor="end">CSS · 前端</text>
+</svg></figure>
+      <div class="prose">
+<h2>为什么要用变量</h2>
+<p>样式表变大以后，最先失控的往往不是选择器，而是散落各处的颜色值。同一个灰出现了四五种写法，改一个地方要全局搜索。把它收进一组自定义属性，改动就只发生在一个地方。</p>
+<h2>命名：从用途出发</h2>
+<p>变量名描述用途，而不是具体数值。<code>--paper</code> 比 <code>--color-fffcf6</code> 更有意义，因为换配色时不需要改名字。</p>
+<div class="code"><span class="code-lang">css</span><pre><code>:root {
+  --bg: #F5F2EA;
+  --paper: #FFFCF6;
+  --ink: #25241F;
+  --muted: #625D54;
+  --accent: #A34532;
+  --gap: 24px;
+}</code></pre></div>
+<p>间距也可以用变量，但不要设计几十个层级。实际用到几个就定几个。</p>
+<h2>和预处理器变量的区别</h2>
+<p>预处理器（Sass、Less）的变量在编译时就替换掉了；自定义属性是浏览器里真实存在的值，可以被覆盖，可以参与计算，也能通过 JavaScript 读写：</p>
+<div class="code"><span class="code-lang">js</span><pre><code>document.documentElement.style.setProperty(&#39;--accent&#39;, &#39;#3F6B5A&#39;);</code></pre></div>
+<p>这一点让它很适合做主题切换：只需要改几个根变量，整页跟着变。</p>
+<h2>容易踩的坑</h2>
+<ul><li>自定义属性是继承的。写在 <code>:root</code> 上最稳妥，不要随手挂在某个组件上。</li><li><code>calc()</code> 里使用带单位的变量时要小心：<code>calc(var(--gap) * 2)</code> 可以，<code>calc(var(--gap) + 4)</code> 不行。</li><li>变量没有类型，写错值不会报错，只是不生效。写完记得在浏览器里看一眼计算后的值。</li></ul>
+      </div>
+      <footer class="article-foot">
+        <div class="tags"><a href="../../search/index.html?q=CSS">CSS</a><a href="../../search/index.html?q=%E5%89%8D%E7%AB%AF">前端</a></div>
+        <nav class="pager" aria-label="上下篇文章">
+          <a class="card pager-item" href="../../posts/whitespace-in-design/index.html"><span>上一篇</span><strong>留白不是空着：读《设计中的设计》</strong></a>
+          <a class="card pager-item" href="../../posts/git-bisect-find-regression/index.html"><span>下一篇</span><strong>用 git bisect 定位一次回归</strong></a>
+        </nav>
+      </footer>
+    </article>
+  </div>
+  <aside class="side">
+    <section class="card info">
+      <h2>本文信息</h2>
+      <dl>
+        <div><dt>分类</dt><dd><a href="../../categories/tutorial/index.html">开发教程</a></dd></div>
+        <div><dt>发布</dt><dd>2026-11-12</dd></div>
+        <div><dt>字数</dt><dd>约 331 字</dd></div>
+        <div><dt>阅读</dt><dd>约 1 分钟</dd></div>
+      </dl>
+      <div class="tags"><a href="../../search/index.html?q=CSS">CSS</a><a href="../../search/index.html?q=%E5%89%8D%E7%AB%AF">前端</a></div>
+    </section>
+    <section class="card author">
+  <img class="author-avatar" src="../../assets/avatar.svg" alt="" width="88" height="88">
+  <h2 class="author-name">阿砚</h2>
+  <p class="author-bio">写代码，也写字。<br>关注工具链与前端工程。</p>
+  <dl class="author-stats">
+    <div><dt>文章</dt><dd>8</dd></div>
+    <div><dt>标签</dt><dd>14</dd></div>
+    <div><dt>分类</dt><dd>2</dd></div>
+  </dl>
+  <ul class="author-links"><li><a href="https://github.com/your-name" target="_blank" rel="noopener">GitHub</a></li><li><a href="mailto:hello@example.com">邮件</a></li><li><a href="https://www.zhihu.com/people/your-name" target="_blank" rel="noopener">知乎</a></li></ul>
+</section>
+  </aside>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <p>© 2026 山间手记</p>
+    <p>以纸为底，以字为墨</p>
+  </div>
+</footer>
+
+</body>
+</html>
