@@ -73,6 +73,254 @@ button, input { font: inherit; color: inherit; }
 
 .card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
 
+/* ---------- 水墨动效背景 ---------- */
+
+/* 画布固定铺满全屏，垫在内容底下；内容由下面的层级规则抬到它之上 */
+#ink-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+main.wrap,
+.foot { position: relative; z-index: 1; }
+
+/* 纸张质感：极淡的横向帘纹 */
+body {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(37, 36, 31, 0.012) 0 1px,
+    transparent 1px 4px
+  );
+}
+
+/* 四周的暗角，让纸面有一点纵深 */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 60%, rgba(37, 36, 31, 0.06) 100%);
+}
+
+html { scroll-behavior: smooth; }
+
+/* ---------- 水墨装饰 ---------- */
+
+/* 站名旁的小印章 */
+.seal {
+  display: inline-grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  margin-left: 10px;
+  vertical-align: -3px;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--paper);
+  background: var(--accent);
+  border-radius: 4px;
+  transform: rotate(-5deg);
+  transition: transform 0.3s;
+}
+.brand:hover .seal { transform: rotate(3deg) scale(1.08); }
+
+/* 刊头标题下的一笔锋 */
+.brush {
+  display: block;
+  width: 280px;
+  max-width: 62%;
+  height: 14px;
+  margin-top: 12px;
+  color: var(--accent);
+  opacity: 0.85;
+  transform-origin: left center;
+  animation: brush-in 0.9s ease 0.15s backwards;
+}
+@keyframes brush-in {
+  from { transform: scaleX(0); }
+}
+
+/* 刊头右上角的一枚淡墨圆相（禅圈） */
+.masthead { position: relative; }
+.masthead::before {
+  content: "";
+  position: absolute;
+  top: -16px;
+  right: 6px;
+  width: 128px;
+  height: 128px;
+  border: 15px solid var(--ink);
+  border-left-color: transparent;
+  border-radius: 50%;
+  opacity: 0.07;
+  transform: rotate(-30deg);
+  pointer-events: none;
+}
+
+/* 桌面宽屏时右侧竖排的站名水印 */
+.side-mark {
+  position: fixed;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  writing-mode: vertical-rl;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  letter-spacing: 0.55em;
+  color: var(--muted);
+  opacity: 0.45;
+  pointer-events: none;
+}
+@media (max-width: 1280px) {
+  .side-mark { display: none; }
+}
+
+/* 页脚上方的山脊线 */
+.foot-hills {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  width: 100%;
+  height: 24px;
+  color: var(--ink);
+  opacity: 0.09;
+}
+
+/* ---------- 卡片动效 ---------- */
+
+.card {
+  transition: transform 0.25s ease, border-color 0.15s, box-shadow 0.25s ease,
+    background-color 0.5s;
+}
+
+.post-card:hover,
+.cat-entry:hover,
+.pager-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px rgba(37, 36, 31, 0.13), 0 3px 8px rgba(37, 36, 31, 0.06);
+}
+
+.post-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+}
+
+/* 悬停时浮现的一圈细线内框 */
+.post-card::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid transparent;
+  border-radius: calc(var(--radius) - 3px);
+  pointer-events: none;
+  transition: border-color 0.25s;
+}
+.post-card:hover::after {
+  border-color: color-mix(in srgb, var(--accent) 38%, transparent);
+}
+
+/* 封面在悬停时轻轻放大 */
+.post-cover .cover { transition: transform 0.5s ease; }
+.post-card:hover .post-cover .cover { transform: scale(1.05); }
+
+/* 分类入口的箭头滑一步 + 左侧墨条落下 + 分类名变色 */
+.cat-entry { position: relative; overflow: hidden; }
+.cat-entry::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.25s ease;
+}
+.cat-entry:hover::before { transform: scaleY(1); }
+.cat-entry:hover .cat-name { color: var(--accent); }
+.cat-arrow { transition: color 0.15s, transform 0.25s; }
+.cat-entry:hover .cat-arrow { transform: translateX(5px); }
+
+/* 公告卡顶部的一道回纹条 */
+.notice { position: relative; overflow: hidden; }
+.notice::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--accent) 0 9px,
+    transparent 9px 15px
+  );
+  opacity: 0.4;
+}
+
+/* 标签悬停：整块填成朱红 */
+.tags a { display: inline-block; transition: color 0.15s, border-color 0.15s, background-color 0.15s, transform 0.2s; }
+.tags a:hover {
+  color: var(--paper);
+  background: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+/* 「查看全部」按钮悬停填色上浮 */
+.more a {
+  transition: color 0.15s, border-color 0.15s, background-color 0.2s, transform 0.2s, box-shadow 0.25s;
+}
+.more a:hover {
+  color: var(--paper);
+  background: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(163, 69, 50, 0.28);
+}
+.more a:active { transform: translateY(0); }
+
+/* 搜索按钮按压回弹 */
+.search-form button { transition: background-color 0.15s, border-color 0.15s, transform 0.15s; }
+.search-form button:hover { transform: translateY(-1px); }
+.search-form button:active { transform: translateY(0) scale(0.96); }
+
+/* ---------- 入场 / 滚动浮现 ---------- */
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* effects.js 会给 <html> 加 fx-on 并在元素进入视口时加 rv-in；
+   动画结束后脚本会把两个类都摘掉，不影响悬停动效 */
+.fx-on .rv { opacity: 0; }
+.fx-on .rv.rv-in { animation: rise-in 0.55s ease forwards; }
+.fx-on .post-grid .post-card:nth-child(2) { animation-delay: 0.08s; }
+.fx-on .post-grid .post-card:nth-child(3) { animation-delay: 0.16s; }
+.fx-on .post-grid .post-card:nth-child(4) { animation-delay: 0.24s; }
+.fx-on .cat-row .cat-entry:nth-child(2) { animation-delay: 0.08s; }
+.fx-on .cat-row .cat-entry:nth-child(3) { animation-delay: 0.16s; }
+.fx-on .cat-row .cat-entry:nth-child(4) { animation-delay: 0.24s; }
+.fx-on .side .card { animation-delay: 0.15s; }
+
+/* 读者要求减少动态效果时，页面动画全部关掉（画布在 effects.js 里单独处理） */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
 /* ---------- 导航 ---------- */
 
 .nav {
@@ -107,9 +355,10 @@ button, input { font: inherit; color: inherit; }
   font-size: 15px;
   color: var(--muted);
   border-bottom: 2px solid transparent;
-  transition: color 0.15s, border-color 0.15s;
+  background: linear-gradient(var(--accent), var(--accent)) no-repeat left bottom / 0 2px;
+  transition: color 0.15s, border-color 0.15s, background-size 0.25s ease;
 }
-.nav-links a:hover { color: var(--ink); }
+.nav-links a:hover { color: var(--ink); background-size: 100% 2px; }
 .nav-links a[aria-current="page"] { color: var(--accent); border-bottom-color: var(--accent); }
 
 .nav-search { position: relative; justify-self: end; width: 100%; max-width: 220px; }
@@ -442,6 +691,17 @@ a.pager-item:hover strong { color: var(--accent); }
   line-height: 1.4;
 }
 .prose h2 { margin-top: 2em; font-size: 24px; }
+.prose h2::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 12px;
+  background: var(--accent);
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  opacity: 0.85;
+}
 .prose h3 { margin-top: 1.7em; font-size: 19px; }
 .prose h4 { margin-top: 1.5em; font-size: 17px; }
 
